@@ -2,7 +2,9 @@ package br.gasc.constantes;
 
 public final class Constantes {
 	public static final String CAMPO_EMAIL_VAZIO = "Erro: o campo email não pode ser branco";
+	public static final String CAMPO_LOGIN_VAZIO = "Erro: o campo login não pode ser branco";
 	
+	public static final String LOGIN_INVALIDO = "Erro: nome de usuário ou senha incorretos";
 	
 	private Constantes() {}
 }
