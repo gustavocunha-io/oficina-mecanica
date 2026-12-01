@@ -27,6 +27,8 @@ public class UsuarioService {
 			if(validarAutenticacao(usuario.getSenha(), usuarioLogado.getSenha()) == false)
 				throw new RegraNegocioException(LOGIN_INVALIDO);
 			
+			System.out.println("Login realizado com sucesso!");
+			
 			return usuarioLogado;
 		} finally {
 			if(entityManager != null && entityManager.isOpen())

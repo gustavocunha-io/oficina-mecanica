@@ -1,5 +1,7 @@
 package br.gasc.dao;
 
+import java.util.List;
+
 import org.springframework.stereotype.Repository;
 
 import br.gasc.model.Usuario;
@@ -17,9 +19,12 @@ public class UsuarioDAO {
 	 * @return {@link Usuario} correspondente ao login informado, ou, {@code null} caso não exista.
 	 */
 	public Usuario pesquisarPorLogin(EntityManager entityManager, String login) {	
-		TypedQuery<Usuario> query = entityManager.createNamedQuery("SELECT u FROM Usuario u WHERE u.login = :login", Usuario.class);
+		TypedQuery<Usuario> query = entityManager.createQuery("SELECT u FROM Usuario u WHERE u.login = :login", Usuario.class);
 		query.setParameter("login", login);
-		return query.getSingleResultOrNull();
+		
+		List<Usuario> usuariosList = query.getResultList();
+		
+		return usuariosList.isEmpty() ? null : usuariosList.get(0) ;
 	}
 	
 }

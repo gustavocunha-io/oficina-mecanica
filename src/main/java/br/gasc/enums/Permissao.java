@@ -18,6 +18,4 @@ public enum Permissao {
 	REALIZAR_ORCAMENTO,
 	APROVAR_ORCAMENTO,
 	CONSULTAR_VEICULOS,
-	
-	
 }

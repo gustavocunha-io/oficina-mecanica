@@ -23,11 +23,14 @@ public class UsuarioMB implements Serializable {
 	 * excessões de modo que sejam exibidas mensagens de erro ou sucesso.
 	 * @return o redirecionamento para a pagina inicial (home).
 	 */
-	public String login() {
+	public String logar() {
 		try {
 			usuarioLogado = usuarioService.autenticar(usuario);
 			usuario = new Usuario();
-			return "/home.xhtml?faces-redirect=true";
+			
+			FacesContext.getCurrentInstance().getExternalContext().getSessionMap().put("usuarioLogado", true);
+			
+			return "home?faces-redirect=true";
 		} catch (RegraNegocioException regraNegocioException) {
 			enviarMensagem(FacesMessage.SEVERITY_ERROR, regraNegocioException.getMessage());
 			return null;
