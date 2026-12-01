@@ -2,6 +2,7 @@ package br.gasc.managebeans;
 
 import java.io.Serializable;
 
+import br.gasc.exception.AcessoNegadoException;
 import br.gasc.exception.RegraNegocioException;
 import br.gasc.model.Usuario;
 import br.gasc.service.UsuarioService;
@@ -11,7 +12,6 @@ import jakarta.faces.context.FacesContext;
 import jakarta.inject.Named;
 
 import br.gasc.constantes.Constantes;
-import br.gasc.enums.Papel;
 
 @Named(value = "usuarioMB")
 @SessionScoped
@@ -65,6 +65,15 @@ public class UsuarioMB implements Serializable {
 	 */
 	private void enviarMensagem(FacesMessage.Severity severity, String mensagem) {
 		FacesContext.getCurrentInstance().addMessage(null, new FacesMessage(severity, mensagem, null));
+	}
+	
+	public boolean verificarAcessoPagina(String papelNecessario) {
+		try {
+			return usuarioService.verificarAcessoPagina(usuarioLogado, papelNecessario);
+		} catch (AcessoNegadoException acessoNegadoException) {
+			enviarMensagem(FacesMessage.SEVERITY_ERROR, acessoNegadoException.getMessage());
+			return false;
+		}
 	}
 
 	public Usuario getUsuario() {

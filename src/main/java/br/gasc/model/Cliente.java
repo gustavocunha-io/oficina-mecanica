@@ -20,6 +20,12 @@ public class Cliente {
 	@Column(name = "nome_completo", nullable = false)
 	private String nomeCompleto;
 	
+	@Column(nullable = false, length = 11)
+	private String telefone;
+	
+	@Column(name = "placa_veiculo", nullable = false)
+	private String placaVeiculo;
+	
 	@NotEmpty(message = CAMPO_EMAIL_VAZIO)
 	@Column(nullable = false, length = 11)
 	private String cpf;
@@ -46,6 +52,22 @@ public class Cliente {
 		this.nomeCompleto = nomeCompleto;
 	}
 
+	public String getTelefone() {
+		return telefone;
+	}
+
+	public void setTelefone(String telefone) {
+		this.telefone = telefone;
+	}
+
+	public String getPlacaVeiculo() {
+		return placaVeiculo;
+	}
+
+	public void setPlacaVeiculo(String placaVeiculo) {
+		this.placaVeiculo = placaVeiculo;
+	}
+
 	public String getCpf() {
 		return cpf;
 	}
@@ -69,5 +91,7 @@ public class Cliente {
 	public void setEmail(String email) {
 		this.email = email;
 	}
+
+	
 	
 }
