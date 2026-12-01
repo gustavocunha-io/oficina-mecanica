@@ -11,6 +11,7 @@ import jakarta.faces.context.FacesContext;
 import jakarta.inject.Named;
 
 import br.gasc.constantes.Constantes;
+import br.gasc.enums.Papel;
 
 @Named(value = "usuarioMB")
 @SessionScoped

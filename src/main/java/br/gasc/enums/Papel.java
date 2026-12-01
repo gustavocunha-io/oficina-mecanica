@@ -48,4 +48,11 @@ public enum Papel {
 		return permissao != null && permissoesSet.contains(permissao);
 	}
 	
+	public static final Papel obterPapel(String papel) {
+		for(Papel p : values())
+			if(p.toString().compareTo(papel) == 0)
+				return p;
+		return null;
+	}
+	
 }
