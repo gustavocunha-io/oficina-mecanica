@@ -1,12 +1,51 @@
 package br.gasc.enums;
 
+import java.util.EnumSet;
+import java.util.Set;
+
+import static br.gasc.enums.Permissao.*;
+
+
 /**
  * Enumeração utilizada para definir os tipo de usuários e distinguir as permissões que cada
- * um possue no sistema
- * 
+ * um pode exercer no sistema
  */
 public enum Papel {
-	GERENTE,
-	RECEPCIONISTA,
-	MECANICO
+	GERENTE(EnumSet.of(
+		CONCLUIR_OS,
+		REGISTRAR_PAGAMENTO,
+		REMOVER_OS,
+		EXCLUI_CLIENTES,
+		REMOVER_PECAS
+	)),
+
+	RECEPCIONISTA(EnumSet.of(
+		GERENCIAR_CLIENTE,
+		GERENCIAR_VEICULO,
+		GERENCIAR_PECA,
+		CRIAR_OS,
+		APROVAR_ORCAMENTO
+	)),
+	
+	MECANICO(EnumSet.of(
+		CONSULTAR_VEICULOS,
+		REALIZAR_ORCAMENTO,
+		SELECIONAR_SERVICOS_PECAS,
+		REGISTRAR_RETIRADAS
+	));
+	
+	private final Set<Permissao> permissoesSet;
+
+	private Papel(Set<Permissao> permissoesSet) {
+		this.permissoesSet = permissoesSet;
+	}
+
+	public Set<Permissao> getPermissoesSet() {
+		return permissoesSet;
+	}
+	
+	public boolean temPermissao(Permissao permissao) {
+		return permissao != null && permissoesSet.contains(permissao);
+	}
+	
 }

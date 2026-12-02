@@ -5,11 +5,15 @@ import java.io.IOException;
 import br.gasc.model.Usuario;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.WebFilter;
 import jakarta.servlet.http.HttpFilter;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 
+import br.gasc.constantes.Constantes;
+
+@WebFilter(value = "/*")
 public class AutenticacaoFilter extends HttpFilter {
 	private static final long serialVersionUID = 1L;
 
@@ -30,9 +34,10 @@ public class AutenticacaoFilter extends HttpFilter {
 		}
 		
 		HttpSession session = request.getSession(false);
-		boolean isLogado = session != null &&  Boolean.TRUE.equals(session.getAttribute("usuarioLogado"));
+		Object atributo = session.getAttribute(Constantes.CHAVE_USUARIO_LOGADO);
+		Usuario usuarioLogado =  (atributo instanceof Usuario usuario) ? usuario : null; // Utlização do instanceof para melhor segurança.
 		
-		if(!isLogado) {
+		if(usuarioLogado != null) {
 			response.sendRedirect(String.format("%s/login.xhtml", contextPath));
 			return;
 		}

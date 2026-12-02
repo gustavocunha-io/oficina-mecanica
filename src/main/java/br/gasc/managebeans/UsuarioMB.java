@@ -10,6 +10,8 @@ import jakarta.faces.application.FacesMessage;
 import jakarta.faces.context.FacesContext;
 import jakarta.inject.Named;
 
+import br.gasc.constantes.Constantes;
+
 @Named(value = "usuarioMB")
 @SessionScoped
 public class UsuarioMB implements Serializable {
@@ -21,6 +23,7 @@ public class UsuarioMB implements Serializable {
 	/**
 	 * Realiza a ação de logar no sistema de acordo com os dados inseridos no front trantando as possíveis
 	 * excessões de modo que sejam exibidas mensagens de erro ou sucesso.
+	 * 
 	 * @return o redirecionamento para a pagina inicial (home).
 	 */
 	public String logar() {
@@ -28,7 +31,7 @@ public class UsuarioMB implements Serializable {
 			usuarioLogado = usuarioService.autenticar(usuario);
 			usuario = new Usuario();
 			
-			FacesContext.getCurrentInstance().getExternalContext().getSessionMap().put("usuarioLogado", true);
+			FacesContext.getCurrentInstance().getExternalContext().getSessionMap().put(Constantes.CHAVE_USUARIO_LOGADO, usuarioLogado);
 			
 			return "home?faces-redirect=true";
 		} catch (RegraNegocioException regraNegocioException) {

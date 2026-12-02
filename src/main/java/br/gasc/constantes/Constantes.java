@@ -6,5 +6,9 @@ public final class Constantes {
 	
 	public static final String LOGIN_INVALIDO = "Erro: nome de usuário ou senha incorretos";
 	
+	
+	// Chave para padronização do código.
+	public static final String CHAVE_USUARIO_LOGADO = "usuarioLogado";
+	
 	private Constantes() {}
 }
