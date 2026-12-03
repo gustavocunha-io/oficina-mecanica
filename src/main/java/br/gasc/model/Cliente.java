@@ -65,7 +65,7 @@ public class Cliente {
 	}
 
 	public void setPlacaVeiculo(String placaVeiculo) {
-		this.placaVeiculo = placaVeiculo;
+		this.placaVeiculo = (placaVeiculo != null) ? placaVeiculo.toUpperCase().trim() : null;
 	}
 
 	public String getCpf() {

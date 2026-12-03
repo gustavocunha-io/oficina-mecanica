@@ -11,6 +11,7 @@ import jakarta.faces.application.FacesMessage;
 import jakarta.faces.context.FacesContext;
 import jakarta.inject.Named;
 
+import br.gasc.utils.FacesUtil;
 import br.gasc.constantes.Constantes;
 
 @Named(value = "usuarioMB")
@@ -36,7 +37,7 @@ public class UsuarioMB implements Serializable {
 			
 			return "home?faces-redirect=true";
 		} catch (RegraNegocioException regraNegocioException) {
-			enviarMensagem(FacesMessage.SEVERITY_ERROR, regraNegocioException.getMessage());
+			FacesUtil.enviarMensagemErro(regraNegocioException.getMessage());
 			return null;
 		}
 	}

@@ -1,0 +1,217 @@
+@charset "UTF-8";
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', 'Segoe UI', Tahoma, Arial, sans-serif;
+    background: #0f1419;
+    background-image:
+        radial-gradient(circle at 20% 0%, rgba(230, 57, 70, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 80% 100%, rgba(69, 123, 157, 0.08) 0%, transparent 50%);
+    background-attachment: fixed;
+    color: #d6dde5;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    line-height: 1.5;
+}
+
+#formLogin {
+    width: 100%;
+    max-width: 500px;
+    background: #161b22;
+    padding: 40px 35px;
+    border-radius: 12px;
+    border: 1px solid #21262d;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
+    position: relative;
+}
+
+#formLogin::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #e63946 0%, #457b9d 100%);
+    border-radius: 12px 12px 0 0;
+}
+
+#formLogin h2 {
+    text-align: center;
+    color: #f0f6fc;
+    font-size: 1.8em;
+    font-weight: 700;
+    margin-bottom: 30px;
+    letter-spacing: 0.5px;
+    position: relative;
+    padding-bottom: 15px;
+}
+
+#formLogin h2::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 3px;
+    background: #e63946;
+    border-radius: 2px;
+}
+
+#formLogin .ui-fieldset {
+    border: 1px solid #21262d !important;
+    border-radius: 8px !important;
+    padding: 20px !important;
+    background: #1c2128 !important;
+}
+
+#formLogin .ui-fieldset-legend {
+    background: #0f1419 !important;
+    color: #e63946 !important;
+    font-weight: 600;
+    font-size: 0.85em;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 4px 12px !important;
+    border: 1px solid #21262d !important;
+    border-radius: 20px !important;
+}
+
+#formLogin .ui-fieldset-content {
+    padding: 0 !important;
+}
+
+/* ---------- PANELGRID ---------- */
+#formLogin .ui-panelgrid {
+    width: 100%;
+}
+
+#formLogin .ui-panelgrid-cell {
+    padding: 8px 6px !important;
+    border: none !important;
+}
+
+/* ---------- LABELS ---------- */
+#formLogin .ui-outputlabel {
+    color: #c9d1d9;
+    font-weight: 500;
+    font-size: 0.9em;
+    display: inline-block;
+    padding-top: 10px;
+}
+
+/* ---------- INPUTS ---------- */
+#formLogin .ui-inputfield,
+#formLogin input[type="text"],
+#formLogin input[type="password"] {
+    background: #0d1117 !important;
+    border: 1px solid #30363d !important;
+    color: #f0f6fc !important;
+    border-radius: 6px !important;
+    padding: 10px 14px !important;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.95em;
+    width: 100%;
+    transition: all 0.2s ease;
+    box-shadow: none !important;
+}
+
+#formLogin .ui-inputfield:focus,
+#formLogin input:focus {
+    border-color: #e63946 !important;
+    outline: none;
+    background: #161b22 !important;
+    box-shadow: 0 0 0 3px rgba(230, 57, 70, 0.15) !important;
+}
+
+#formLogin .ui-inputfield::placeholder,
+#formLogin input::placeholder {
+    color: #6e7681;
+}
+
+/* ---------- BOTÃO ---------- */
+#formLogin .ui-button,
+#formLogin .ui-commandbutton {
+    width: 100%;
+    background: #e63946 !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 6px !important;
+    padding: 12px 22px !important;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    font-size: 1em;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 10px rgba(230, 57, 70, 0.3) !important;
+    margin-top: 15px;
+}
+
+#formLogin .ui-button:hover,
+#formLogin .ui-commandbutton:hover {
+    background: #ff4d5a !important;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 16px rgba(230, 57, 70, 0.5) !important;
+}
+
+#formLogin .ui-button:active {
+    transform: translateY(0);
+}
+
+#formLogin .ui-messages-error,
+#formLogin .ui-message-error {
+    background: rgba(230, 57, 70, 0.1) !important;
+    border: 1px solid rgba(230, 57, 70, 0.3) !important;
+    border-left: 4px solid #e63946 !important;
+    color: #ff7b85 !important;
+    border-radius: 6px !important;
+    padding: 12px 16px !important;
+    margin-bottom: 15px;
+    font-size: 0.9em;
+}
+
+#formLogin .ui-panelgrid .ui-panelgrid-cell {
+    background: transparent !important;
+    border: none !important;
+}
+
+#formLogin .ui-panelgrid {
+    background: transparent !important;
+}
+
+#formLogin .ui-panelgrid-cell {
+    padding: 10px 8px !important;
+    vertical-align: middle !important;
+}
+
+#formLogin .ui-fieldset-content {
+    background: transparent !important;
+    border: none !important;
+}
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #0d1117; }
+::-webkit-scrollbar-thumb { background: #30363d; border-radius: 5px; }
+::-webkit-scrollbar-thumb:hover { background: #e63946; }
+
+@media (max-width: 480px) {
+    #formLogin {
+        padding: 30px 20px;
+    }
+
+    #formLogin h2 {
+        font-size: 1.5em;
+    }
+}

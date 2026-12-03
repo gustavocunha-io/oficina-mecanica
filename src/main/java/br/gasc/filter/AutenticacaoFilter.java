@@ -28,16 +28,17 @@ public class AutenticacaoFilter extends HttpFilter {
 			return;
 		}
 		
+		// Libera os recursos estáticos (css, js, primefaces).
 		if(pagina.contains("/jakarta.faces.resource/") || pagina.startsWith("/resources/") || pagina.equals("/favicon.ico")) {
 			chain.doFilter(request, response);
 			return;
 		}
 		
 		HttpSession session = request.getSession(false);
-		Object atributo = session.getAttribute(Constantes.CHAVE_USUARIO_LOGADO);
+		Object atributo = (session != null) ? session.getAttribute(Constantes.CHAVE_USUARIO_LOGADO) : null;
 		Usuario usuarioLogado =  (atributo instanceof Usuario usuario) ? usuario : null; // Utlização do instanceof para melhor segurança.
 		
-		if(usuarioLogado != null) {
+		if(usuarioLogado == null) {
 			response.sendRedirect(String.format("%s/login.xhtml", contextPath));
 			return;
 		}

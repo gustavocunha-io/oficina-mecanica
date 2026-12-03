@@ -6,9 +6,11 @@ import java.util.List;
 
 import br.gasc.dao.ClienteDAO;
 import br.gasc.model.Cliente;
+import jakarta.faces.view.ViewScoped;
 import jakarta.inject.Named;
 
 @Named(value = "clienteMB")
+@ViewScoped
 public class ClienteMB implements Serializable {
 	private static final long serialVersionUID = 1L;
 	private Cliente cliente = new Cliente();

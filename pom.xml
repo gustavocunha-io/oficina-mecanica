@@ -77,13 +77,6 @@
             <artifactId>jakarta.faces</artifactId>
             <version>4.1.2</version>
         </dependency>
-		<!-- https://mvnrepository.com/artifact/org.primefaces/primefaces -->
-		<dependency>
-		    <groupId>org.primefaces</groupId>
-		    <artifactId>primefaces</artifactId>
-		    <version>14.0.0</version>
-		    <classifier>jakarta</classifier>
-		</dependency>
 		
 		<!-- https://mvnrepository.com/artifact/org.primefaces.themes/all-themes -->
 		<dependency>
@@ -96,7 +89,7 @@
         <dependency>
             <groupId>org.primefaces</groupId>
             <artifactId>primefaces</artifactId>
-            <version>13.0.6</version>
+            <version>14.0.0</version>
             <classifier>jakarta</classifier>
         </dependency>
         
