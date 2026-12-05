@@ -8,11 +8,10 @@
 <ui:composition>
 	<div id="cabecalho">
 		<h1>
-			<a href="home.xhtml">
-				Oficina GASC
+			<a href="#{request.contextPath}/paginas/home.xhtml">
+				<i class="pi pi-wrench icone-oficina"/> Oficina GASC
 			</a>
 		</h1>
-
 		<h:form>
 			<div id="usuarioLogado">
 				<h:outputText value="Cliente" rendered="#{ not empty usuarioMB.usuario.login }"/>

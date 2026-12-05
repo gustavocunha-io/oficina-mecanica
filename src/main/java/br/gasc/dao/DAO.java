@@ -2,6 +2,7 @@ package br.gasc.dao;
 
 import java.util.List;
 
+import br.gasc.model.Cliente;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.criteria.CriteriaQuery;
 
@@ -69,6 +70,10 @@ public non-sealed class DAO<T> implements CRUD<T> {
 		try {
 			CriteriaQuery<T> query = entityManager.getCriteriaBuilder().createQuery(classe);
 			query.select(query.from(classe));
+			List<T> resultado = entityManager.createQuery(query).getResultList();
+			
+	        System.out.println("DEBUG DAO: Encontrou " + resultado.size() + " registros no banco.");
+	        
 			return entityManager.createQuery(query).getResultList();
 		} finally {
 			entityManager.close();

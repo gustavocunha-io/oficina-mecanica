@@ -7,6 +7,8 @@
       xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
 <h:head>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
     <title>Autenticação</title>
     <h:outputStylesheet library="css" name="login.css"/>
 </h:head>
@@ -14,6 +16,8 @@
     <h:form id="formLogin">
         <h2>Entrar</h2>
 
+		<p:messages id="messages-error" globalOnly="true" showSummary="true" showDetail="false"/>
+		
         <p:fieldset legend="Dados do usuário">
             <p:panelGrid columns="1">
                 <p:outputLabel value="Login:" for="loginInput"/>
@@ -23,7 +27,6 @@
                 <p:commandButton value="Logar" action="#{ usuarioMB.logar }" update="@form" style="grid-column: 1 / -1;"/>
             </p:panelGrid>
         </p:fieldset>
-        
     </h:form>
 </h:body>
 </html>

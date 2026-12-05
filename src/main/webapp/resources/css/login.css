@@ -90,19 +90,22 @@ body {
 
 #formLogin .ui-fieldset-content {
     padding: 0 !important;
-}
-
-/* ---------- PANELGRID ---------- */
-#formLogin .ui-panelgrid {
-    width: 100%;
-}
-
-#formLogin .ui-panelgrid-cell {
-    padding: 8px 6px !important;
+    background: transparent !important;
     border: none !important;
 }
 
-/* ---------- LABELS ---------- */
+#formLogin .ui-panelgrid {
+    width: 100%;
+    background: transparent !important;
+}
+
+#formLogin .ui-panelgrid-cell {
+    padding: 10px 8px !important;
+    border: none !important;
+    background: transparent !important;
+    vertical-align: middle !important;
+}
+
 #formLogin .ui-outputlabel {
     color: #c9d1d9;
     font-weight: 500;
@@ -111,7 +114,6 @@ body {
     padding-top: 10px;
 }
 
-/* ---------- INPUTS ---------- */
 #formLogin .ui-inputfield,
 #formLogin input[type="text"],
 #formLogin input[type="password"] {
@@ -140,7 +142,6 @@ body {
     color: #6e7681;
 }
 
-/* ---------- BOTÃO ---------- */
 #formLogin .ui-button,
 #formLogin .ui-commandbutton {
     width: 100%;
@@ -168,37 +169,6 @@ body {
 
 #formLogin .ui-button:active {
     transform: translateY(0);
-}
-
-#formLogin .ui-messages-error,
-#formLogin .ui-message-error {
-    background: rgba(230, 57, 70, 0.1) !important;
-    border: 1px solid rgba(230, 57, 70, 0.3) !important;
-    border-left: 4px solid #e63946 !important;
-    color: #ff7b85 !important;
-    border-radius: 6px !important;
-    padding: 12px 16px !important;
-    margin-bottom: 15px;
-    font-size: 0.9em;
-}
-
-#formLogin .ui-panelgrid .ui-panelgrid-cell {
-    background: transparent !important;
-    border: none !important;
-}
-
-#formLogin .ui-panelgrid {
-    background: transparent !important;
-}
-
-#formLogin .ui-panelgrid-cell {
-    padding: 10px 8px !important;
-    vertical-align: middle !important;
-}
-
-#formLogin .ui-fieldset-content {
-    background: transparent !important;
-    border: none !important;
 }
 
 ::-webkit-scrollbar { width: 10px; height: 10px; }

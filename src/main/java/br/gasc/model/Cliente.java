@@ -23,17 +23,17 @@ public class Cliente {
 	@Column(nullable = false, length = 11)
 	private String telefone;
 	
-	@Column(name = "placa_veiculo", nullable = false)
+	@Column(unique = true, name = "placa_veiculo", nullable = false)
 	private String placaVeiculo;
 	
 	@NotEmpty(message = CAMPO_EMAIL_VAZIO)
-	@Column(nullable = false, length = 11)
+	@Column(unique = true, nullable = false, length = 11)
 	private String cpf;
 	
 	@Column(nullable = false)
 	private String endereco;
 	
-	@Column(nullable = false)
+	@Column(unique = true, nullable = false)
 	private String email;
 
 	public Long getId() {
@@ -65,7 +65,7 @@ public class Cliente {
 	}
 
 	public void setPlacaVeiculo(String placaVeiculo) {
-		this.placaVeiculo = (placaVeiculo != null) ? placaVeiculo.toUpperCase().trim() : null;
+		this.placaVeiculo = placaVeiculo;
 	}
 
 	public String getCpf() {

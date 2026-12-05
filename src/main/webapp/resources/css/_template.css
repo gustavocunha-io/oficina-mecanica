@@ -8,6 +8,9 @@
     box-sizing: border-box;
 }
 
+/* =========================================
+   BODY (Flexbox para fixar o rodapé no final)
+   ========================================= */
 body {
     font-family: 'Poppins', 'Segoe UI', Tahoma, Arial, sans-serif;
     background: #0f1419;
@@ -18,8 +21,15 @@ body {
     color: #d6dde5;
     min-height: 100vh;
     line-height: 1.5;
+    
+    /* NOVO: Transforma o body em coluna flexível */
+    display: flex;
+    flex-direction: column;
 }
 
+/* =========================================
+   CABEÇALHO
+   ========================================= */
 #cabecalho {
     background: #161b22;
     border-bottom: 1px solid #21262d;
@@ -60,20 +70,23 @@ body {
     transition: color 0.2s ease;
 }
 
-#cabecalho h1 a::before {
-    content: "⚙";
-    font-size: 1.3em;
-    color: #e63946;
-    display: inline-block;
-    transition: transform 0.4s ease;
-}
-
 #cabecalho h1 a:hover {
     color: #e63946;
 }
 
 #cabecalho h1 a:hover::before {
     transform: rotate(90deg);
+}
+
+.icone-oficina {
+    color: #e63946;
+    margin-right: 8px;
+    font-size: 1.2em;
+    transition: transform 0.3s ease;
+}
+
+#cabecalho h1 a:hover .icone-oficina {
+    transform: rotate(-25deg);
 }
 
 #usuarioLogado {
@@ -121,6 +134,9 @@ body {
     box-shadow: 0 4px 14px rgba(230, 57, 70, 0.45);
 }
 
+/* =========================================
+   CONTEÚDO PRINCIPAL E BOTÕES
+   ========================================= */
 #conteudo, .conteudo {
     padding: 30px;
     background: #161b22;
@@ -128,6 +144,9 @@ body {
     border-radius: 10px;
     border: 1px solid #21262d;
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+    
+    /* NOVO: Faz o conteúdo crescer e empurrar o rodapé */
+    flex: 1;
 }
 
 .ui-button {
@@ -167,39 +186,9 @@ body {
     color: #ffffff !important;
 }
 
-.ui-datatable {
-    border-radius: 8px;
-    overflow: hidden;
-    border: 1px solid #21262d;
-}
-
-.ui-datatable thead th {
-    background: #1c2128 !important;
-    color: #f0f6fc !important;
-    font-weight: 600;
-    font-size: 0.85em;
-    letter-spacing: 0.5px;
-    padding: 14px 12px !important;
-    border: none !important;
-    border-bottom: 2px solid #e63946 !important;
-}
-
-.ui-datatable tbody td {
-    background: #161b22 !important;
-    color: #d6dde5 !important;
-    padding: 12px !important;
-    border-color: #21262d !important;
-}
-
-.ui-datatable tbody tr:nth-child(even) td {
-    background: #1a2028 !important;
-}
-
-.ui-datatable tbody tr:hover td {
-    background: #21262d !important;
-    color: #ffffff !important;
-}
-
+/* =========================================
+   FORMULÁRIOS E INPUTS
+   ========================================= */
 .ui-inputfield,
 input[type="text"],
 input[type="password"],
@@ -241,8 +230,12 @@ label, .ui-outputlabel {
     font-size: 0.9em;
     margin-bottom: 6px;
     display: inline-block;
+    margin-top: 10px;
 }
 
+/* =========================================
+   PAINÉIS E FIELDSETS
+   ========================================= */
 .ui-panel {
     border: 1px solid #21262d !important;
     border-radius: 10px !important;
@@ -265,6 +258,81 @@ label, .ui-outputlabel {
     padding: 20px !important;
 }
 
+.ui-fieldset,
+.ui-fieldset-content,
+.ui-panelgrid,
+.ui-panelgrid-cell {
+    background: transparent !important;
+    border: none !important;
+}
+
+.ui-fieldset {
+    border: 1px solid #21262d !important;
+    border-radius: 8px !important;
+    padding: 20px !important;
+}
+
+.ui-fieldset-legend {
+    background: #0f1419 !important;
+    color: #e63946 !important;
+    font-weight: 600;
+    font-size: 0.85em;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 4px 12px !important;
+    border: 1px solid #21262d !important;
+    border-radius: 20px !important;
+}
+
+#conteudo .ui-button {
+    margin-right: 10px;
+    margin-bottom: 10px;
+    margin-top: 15px;
+}
+
+#conteudo .ui-button:last-child {
+    margin-right: 0;
+}
+
+/* =========================================
+   TABELAS
+   ========================================= */
+.ui-datatable {
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid #21262d;
+}
+
+.ui-datatable thead th {
+    background: #1c2128 !important;
+    color: #f0f6fc !important;
+    font-weight: 600;
+    font-size: 0.85em;
+    letter-spacing: 0.5px;
+    padding: 14px 12px !important;
+    border: none !important;
+    border-bottom: 2px solid #e63946 !important;
+}
+
+.ui-datatable tbody td {
+    background: #161b22 !important;
+    color: #d6dde5 !important;
+    padding: 12px !important;
+    border-color: #21262d !important;
+}
+
+.ui-datatable tbody tr:nth-child(even) td {
+    background: #1a2028 !important;
+}
+
+.ui-datatable tbody tr:hover td {
+    background: #21262d !important;
+    color: #ffffff !important;
+}
+
+/* =========================================
+   MENSAGENS (INFO / WARN / ERRO)
+   ========================================= */
 .ui-messages-info, .ui-message-info {
     background: rgba(33, 150, 243, 0.1) !important;
     border: 1px solid rgba(33, 150, 243, 0.3) !important;
@@ -283,15 +351,111 @@ label, .ui-outputlabel {
     padding: 12px 16px !important;
 }
 
-.ui-messages-error, .ui-message-error {
-    background: rgba(230, 57, 70, 0.1) !important;
+/* PLANO NUCLEAR - MENSAGEM DE ERRO */
+.ui-messages-error.ui-widget-content,
+div.ui-messages-error {
+    background-color: rgba(230, 57, 70, 0.1) !important;
+    background-image: none !important;
     border: 1px solid rgba(230, 57, 70, 0.3) !important;
     border-left: 4px solid #e63946 !important;
     color: #ff7b85 !important;
     border-radius: 6px !important;
     padding: 12px 16px !important;
+    margin-bottom: 15px !important;
+    font-size: 0.9em !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    box-shadow: none !important;
 }
 
+.ui-messages-error ul {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    list-style: none !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    width: 100%;
+}
+
+.ui-messages-error li {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    line-height: 1.4 !important;
+    display: flex !important;
+    align-items: center !important;
+    color: #ff7b85 !important;
+}
+
+.ui-messages-error-summary {
+    margin: 0 !important;
+    padding: 0 !important;
+    line-height: 1.4 !important;
+    color: #ff7b85 !important;
+    font-weight: 500 !important;
+}
+
+.ui-messages-error-icon {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 20px !important;
+    height: 20px !important;
+    min-width: 20px !important;
+    min-height: 20px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    float: none !important;
+    position: static !important;
+    flex-shrink: 0 !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+    line-height: 1 !important;
+    vertical-align: middle !important;
+}
+
+.ui-messages-error::before,
+.ui-messages-error::after,
+.ui-messages-error-icon::before,
+.ui-messages-error-icon::after {
+    display: none !important;
+    content: none !important;
+}
+
+.ui-paginator {
+    background: #1c2128 !important;
+    border: 1px solid #21262d !important;
+    border-top: none !important;
+    padding: 10px !important;
+}
+
+.ui-paginator .ui-paginator-page,
+.ui-paginator .ui-paginator-next,
+.ui-paginator .ui-paginator-last,
+.ui-paginator .ui-paginator-prev,
+.ui-paginator .ui-paginator-first {
+    background: #161b22 !important;
+    color: #d6dde5 !important;
+    border: 1px solid #30363d !important;
+    border-radius: 4px !important;
+}
+
+.ui-paginator .ui-paginator-page.ui-state-active {
+    background: #e63946 !important;
+    color: #ffffff !important;
+    border-color: #e63946 !important;
+}
+
+/* =========================================
+   TIPOGRAFIA E LINKS
+   ========================================= */
 h2, h3, h4 {
     color: #f0f6fc;
     font-weight: 600;
@@ -319,6 +483,9 @@ a:hover {
     color: #e63946;
 }
 
+/* =========================================
+   SCROLLBAR
+   ========================================= */
 ::-webkit-scrollbar {
     width: 10px;
     height: 10px;
@@ -337,32 +504,28 @@ a:hover {
     background: #e63946;
 }
 
-.ui-fieldset,
-.ui-fieldset-content,
-.ui-panelgrid,
-.ui-panelgrid-cell {
-    background: transparent !important;
+/* =========================================
+   LAYOUT DE CADASTRO (GRID RESPONSIVO)
+   ========================================= */
+.layout-cadastro {
+    display: grid;
+    /* Duas colunas no Desktop */
+    grid-template-columns: 1fr 1fr; 
+    gap: 25px;
+    align-items: start;
 }
 
-#formLogin .ui-fieldset {
-    background: #1c2128 !important;
-    border: 1px solid #21262d !important;
+.form-bloco {
+    min-width: 0; /* Impede que a tabela quebre o layout */
 }
 
-
-#conteudo .ui-button {
-    margin-right: 10px;
-    margin-bottom: 10px;
-}
-
-#conteudo .ui-button:last-child {
-    margin-right: 0;
-}
-
+/* =========================================
+   RODAPÉ
+   ========================================= */
 #rodape {
     background: #0d1117;
     border-top: 1px solid #21262d;
-    margin-top: 40px;
+    margin-top: auto; /* NOVO: Empurra o rodapé para o final da tela */
     padding: 40px 40px 0;
     color: #8b949e;
     font-size: 0.9em;
@@ -431,21 +594,22 @@ a:hover {
     margin: 0 auto;
 }
 
-@media (max-width: 768px) {
-    #rodape {
-        padding: 30px 20px 0;
-    }
-
-    .rodape-conteudo {
+/* =========================================
+   RESPONSIVIDADE (TABLETS E CELULARES)
+   ========================================= */
+@media (max-width: 900px) {
+    /* Força 1 coluna no layout de cadastro */
+    .layout-cadastro {
         grid-template-columns: 1fr;
-        gap: 25px;
+        gap: 20px;
     }
 }
 
 @media (max-width: 768px) {
+    /* Cabeçalho */
     #cabecalho {
         flex-direction: column;
-        gap: 15px;
+        gap: 12px;
         padding: 15px 20px;
     }
 
@@ -457,10 +621,156 @@ a:hover {
         flex-wrap: wrap;
         justify-content: center;
         font-size: 0.85em;
+        padding: 8px 12px;
+        gap: 10px;
     }
 
+    /* Área de conteúdo principal */
     #conteudo, .conteudo {
         margin: 15px;
         padding: 20px;
+    }
+
+    /* Rodapé */
+    #rodape {
+        padding: 30px 20px 0;
+    }
+
+    .rodape-conteudo {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    /* Botões */
+    #conteudo .ui-button {
+        width: 100%;
+        margin-right: 0 !important;
+        margin-bottom: 10px;
+    }
+
+    /* Tabelas com rolagem horizontal */
+    .ui-datatable {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+}
+
+@media (max-width: 480px) {
+    #cabecalho h1 {
+        font-size: 1.1em;
+        text-align: center;
+    }
+
+    #usuarioLogado a, 
+    #usuarioLogado .ui-commandlink {
+        padding: 6px 14px;
+        font-size: 0.8em;
+    }
+
+    #conteudo, .conteudo {
+        margin: 10px;
+        padding: 15px;
+    }
+
+    h2 { font-size: 1.3em; }
+    h3 { font-size: 1.1em; }
+
+    .ui-panel { width: 100% !important; }
+    .ui-panel .ui-panel-content { padding: 15px !important; }
+
+    .ui-inputfield, 
+    input[type="text"], 
+    input[type="password"], 
+    input[type="email"], 
+    input[type="number"], 
+    textarea, 
+    select {
+        font-size: 16px !important; /* Evita zoom automático no iOS */
+    }
+
+    .ui-datatable thead th {
+        font-size: 0.75em;
+        padding: 10px 8px !important;
+    }
+
+    .ui-datatable tbody td {
+        font-size: 0.8em;
+        padding: 10px 8px !important;
+    }
+
+    .ui-messages-error {
+        padding: 10px 12px !important;
+        font-size: 0.85em !important;
+    }
+
+    .rodape-coluna h4 { font-size: 0.85em; }
+    .rodape-base { font-size: 0.75em; padding: 15px 0; }
+}
+
+/* =========================================
+   REFORÇO MOBILE - CORREÇÃO DEFINITIVA
+   ========================================= */
+@media (max-width: 768px) {
+    /* 1. Força o layout de cadastro a virar 1 coluna (redundância proposital) */
+    .layout-cadastro {
+        grid-template-columns: 1fr !important;
+        display: grid !important;
+        width: 100% !important;
+    }
+
+    /* 2. Os formulários ocupam toda a largura disponível */
+    .form-bloco {
+        width: 100% !important;
+        max-width: 100% !important;
+        overflow: hidden;
+    }
+
+    /* 3. O fieldset dentro do form não estoura as bordas */
+    .form-bloco .ui-fieldset {
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+        padding: 15px !important;
+    }
+
+    /* 4. Os labels e inputs ficam empilhados (um embaixo do outro) */
+    .form-bloco .ui-outputlabel {
+        display: block !important;
+        width: 100% !important;
+        margin-bottom: 5px;
+    }
+
+    .form-bloco .ui-inputfield,
+    .form-bloco .ui-inputmask,
+    .form-bloco input {
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    /* 5. A tabela NUNCA quebra o layout, sempre rola horizontalmente */
+    .form-bloco .ui-datatable {
+        width: 100% !important;
+        max-width: 100% !important;
+        overflow-x: auto !important;
+        display: block !important;
+    }
+
+    /* 6. O botão salvar não fica "vazando" para fora do fieldset */
+    .form-bloco .ui-button {
+        width: 100% !important;
+        display: block !important;
+        margin: 15px 0 0 0 !important;
+    }
+
+    /* 7. Remove padding extra do panelgrid do primefaces (se sobrar algum) */
+    .ui-panelgrid,
+    .ui-panelgrid-cell {
+        width: 100% !important;
+        display: block !important;
+        padding: 0 !important;
+        margin: 0 !important;
     }
 }

@@ -17,9 +17,9 @@ import br.gasc.utils.FacesUtil;
 public class PecaMB implements Serializable {
 	private static final long serialVersionUID = 1L;
 
-	private Peca peca = new Peca();
-	private List<Peca> pecasList = new ArrayList<Peca>();
 	private PecaService pecaService = new PecaService();
+	private Peca peca = new Peca();
+	private List<Peca> pecasList;
 	
 	public void salvar() {
 		try {
@@ -30,7 +30,6 @@ public class PecaMB implements Serializable {
 		
 			this.peca = new Peca();
 			this.pecasList = pecaService.listarPecas();
-			
 		} catch (RegraNegocioException regraNegocioException) {
 			  FacesUtil.enviarMensagemErro(regraNegocioException.getMessage());
 		}
@@ -49,6 +48,8 @@ public class PecaMB implements Serializable {
 	}
 	
 	public List<Peca> getPecasList() {
+		PecaService pecaService = new PecaService();
+		this.pecasList = pecaService.listarPecas();
 		return pecasList;
 	}
 

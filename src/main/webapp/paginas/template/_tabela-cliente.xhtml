@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns:h="http://java.sun.com/jsf/html"
+	  xmlns:f="http://java.sun.com/jsf/core"
+	  xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+	  xmlns:p="http://primefaces.org/ui">
+
+<ui:composition>
+	<p:fieldset legend="Lista de usuários">
+		<p:dataTable value="#{ clienteMB.clientesList }" var="cliente" paginator="true" paginatorPosition="bottom" rows="8">
+			<p:column headerText="Nome" sortBy="#{ cliente.nomeCompleto }" filterBy="#{ cliente.nomeCompleto }">
+	        	<h:outputText value="#{ cliente.nomeCompleto }"/>
+            </p:column>
+         	<p:column headerText="CPF" sortBy="#{ cliente.cpf }" filterBy="#{ cliente.cpf }">
+           		<h:outputText value="#{ cliente.cpf }">
+           			<f:converter converterId="cpfConverter"/>
+	        	</h:outputText>
+    	    </p:column>
+        	<p:column headerText="Placa Veiculo" sortBy="#{ cliente.placaVeiculo }" filterBy="#{ cliente.placaVeiculo }">
+        		<h:outputText value="#{ cliente.placaVeiculo }"/>
+           	</p:column>
+		</p:dataTable>
+	</p:fieldset>
+</ui:composition>
+</html>
